@@ -1,0 +1,43 @@
+services:
+  daily-journal-app:
+    build:
+      context: ./general-journal-app
+    image: general-journal-app:dev
+    init: true
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./general-journal-app:/app
+      - general-journal-node-modules:/app/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+    depends_on:
+      - llama
+
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    environment:
+      - LLAMA_CACHE=/models
+    expose:
+      - 8080
+    volumes:
+      - llama_models:/models
+    command:
+      - "-hf"
+      - "ggml-org/gemma-4-E2B-it-GGUF:Q8_0"
+      - "--host"
+      - "0.0.0.0"
+      - "-np"
+      - "1"
+      - "-ctk"
+      - "q8_0"
+      - "-ctv"
+      - "q8_0"
+      - "--no-ui"
+
+volumes:
+  general-journal-node-modules:
+  llama_models:

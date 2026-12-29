@@ -1,0 +1,1 @@
+export const businessIdPattern = /^\d{7}-\d$/
