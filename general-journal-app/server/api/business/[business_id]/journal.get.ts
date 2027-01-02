@@ -288,7 +288,7 @@ async function extractVoucherTransaction(
         z.literal("interest income"),
         z.literal("other taxable income").describe('Fixed-asset capital gains, damages'),
         z.literal("tax-exempt revenue").describe('e.g., network refunds, deposit interest taxed at source'),
-      ]).describe("Tax category of the income"),
+      ]).describe("Category of the income for Finnish business tax return form"),
     })
     messages.push({ role: 'user', content: `Answer with JSON using schema: ${JSON.stringify(z.toJSONSchema(incomeSchema))} Extract structured data from voucher` })
     const { output: incomeOutput } = await generateText({
@@ -321,7 +321,7 @@ async function extractVoucherTransaction(
     z.literal("other non-deductible expense"),
   ] as const
   const expenseSchema = z.object({
-    taxCategory: z.union(expenseTaxCategories).describe("Tax category of the expense"),
+    taxCategory: z.union(expenseTaxCategories).describe("Category of the expense for Finnish business tax return form"),
   })
   messages.push({ role: 'user', content: `Answer with JSON using schema: ${JSON.stringify(z.toJSONSchema(expenseSchema))} Extract structured data from voucher` })
   const { output: expenseOutput } = await generateText({
